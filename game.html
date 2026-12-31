@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ariana. | Mini Games</title>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+
+<style>
+.games-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.game-selection {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.game-selection button {
+    background: #713b46;
+    color: #f3e7e2;
+    border: 1px solid #a36570;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-family: Arial;
+}
+
+.game-selection button:hover,
+.game-selection button.active {
+    background: #a36570;
+}
+
+.game-section {
+    display: none;
+    background: rgba(35,18,23,.95);
+    border: 1px solid #89535d;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.game-section.active {
+    display: block;
+}
+
+.game-title {
+    text-align: center;
+    color: #d9a5aa;
+    margin-bottom: 20px;
+}
+
+.game-title p {
+    color: #c3aaa5;
+    font: 13px Arial;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+    font-family: Arial;
+    color: #f3d8d6;
+}
+
+.stats strong {
+    color: #d9a5aa;
+}
+
+#candyBoard {
+    display: grid;
+    grid-template-columns: repeat(8,1fr);
+    gap: 5px;
+    max-width: 430px;
+    margin: auto;
+}
+
+.candy {
+    aspect-ratio: 1;
+    background: #492832;
+    border: 1px solid #98616b;
+    border-radius: 9px;
+    font-size: clamp(18px,4vw,30px);
+    cursor: pointer;
+}
+
+.candy.selected {
+    outline: 3px solid #f2c5ce;
+    transform: scale(.9);
+}
+
+.game-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #713b46;
+    color: white;
+    border: 1px solid #b87982;
+    cursor: pointer;
+}
+
+.game-message {
+    text-align: center;
+    color: #e5c1c5;
+    font: 13px Arial;
+    min-height: 20px;
+    margin-top: 15px;
+}
+
+/* WORD SEARCH */
+
+.heritage-game {
+    background:
+    linear-gradient(rgba(38,20,20,.92),rgba(38,20,20,.94)),
+    repeating-linear-gradient(45deg,#a16b35 0 2px,transparent 2px 12px);
+    border: 2px solid #b68b50;
+}
+
+.heritage-heading {
+    text-align: center;
+    color: #e5c18b;
+    margin-bottom: 20px;
+}
+
+.heritage-heading h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.heritage-heading p {
+    color: #e0c7a5;
+    font: 13px Arial;
+    line-height: 1.8;
+}
+
+.heritage-decor {
+    text-align: center;
+    font-size: 35px;
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.word-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+#wordBoard {
+    display: grid;
+    grid-template-columns: repeat(10,1fr);
+    gap: 3px;
+    width: min(100%,440px);
+    background: #d9c29b;
+    padding: 8px;
+    border: 3px double #916a3c;
+}
+
+.letter {
+    aspect-ratio: 1;
+    border: 1px solid #b49a70;
+    background: #f1e4c9;
+    color: #442a24;
+    font-family: Georgia;
+    font-weight: bold;
+    font-size: clamp(12px,3vw,19px);
+    cursor: pointer;
+}
+
+.letter.selected {
+    background: #d5a45b;
+}
+
+.letter.found {
+    background: #79906a;
+    color: white;
+}
+
+.word-list {
+    background: rgba(16,10,8,.55);
+    border: 1px solid #a47b45;
+    padding: 20px;
+    min-width: 200px;
+}
+
+.word-list h3 {
+    color: #e5c18b;
+    margin-bottom: 15px;
+}
+
+.word-list ul {
+    list-style: none;
+    font: 13px Arial;
+    line-height: 2.2;
+    color: #f0dfc5;
+}
+
+.word-list li.found {
+    text-decoration: line-through;
+    color: #9eaf83;
+}
+
+.heritage-note {
+    color: #e0c7a5;
+    text-align: center;
+    font: 12px Arial;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+@media(max-width:550px) {
+    .game-section {padding: 12px;}
+    .stats {gap: 12px;font-size: 12px;}
+    #candyBoard {gap: 3px;}
+    #wordBoard {gap: 2px;padding: 4px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">ariana.</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="interests.html">My Interests</a>
+<a href="assignments.html">Assignments</a>
+<a href="game.html" class="active">Mini Games</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="datetime-bar">
+<span id="date"></span>
+<span class="datetime-divider">|</span>
+<span id="time"></span>
+</div>
+
+<main class="page-container games-container">
+
+<div class="page-heading">
+<p class="small-heading">A LITTLE SOMETHING FUN</p>
+<h1>Mini <span>Games</span></h1>
+<p>Take a break and enjoy these little games!</p>
+</div>
+
+<div class="game-selection">
+<button class="active" onclick="showGame('candy',this)">
+🍓 Sweet Match
+</button>
+
+<button onclick="showGame('word',this)">
+🇲🇾 Word Search
+</button>
+</div>
+
+<!-- GAME 1: CANDY MATCH -->
+
+<section id="candy" class="game-section active">
+
+<div class="game-title">
+<h2>🍓 Sweet Match</h2>
+<p>Match three or more similar sweets to earn points!</p>
+</div>
+
+<div class="stats">
+<div>Score: <strong id="cScore">0</strong></div>
+<div>Moves: <strong id="cMoves">25</strong></div>
+<div>Target: <strong>500</strong></div>
+</div>
+
+<div id="candyBoard"></div>
+<div id="candyMessage" class="game-message">
+Choose two neighbouring candies to swap!
+</div>
+
+<button class="game-btn" onclick="startCandy()">
+↻ Restart Game
+</button>
+
+</section>
+
+<!-- GAME 2: MALAYSIAN WORD SEARCH -->
+
+<section id="word" class="game-section heritage-game">
+
+<div class="heritage-heading">
+
+<div class="heritage-decor">
+🌺 🪁 🏵️
+</div>
+
+<p>JELAJAH WARISAN MALAYSIA</p>
+
+<h2>Malaysian Word Search</h2>
+
+<p>
+Discover the beauty of Malaysian culture!
+Find all the hidden traditional words in the puzzle.
+</p>
+
+<div class="heritage-decor">
+🧵 🪷 🏮
+</div>
+
+</div>
+
+<div class="word-layout">
+
+<div id="wordBoard"></div>
+
+<div class="word-list">
+<h3>Find These Words</h3>
+
+<ul id="wordList">
+<li data-word="BATIK">□ BATIK</li>
+<li data-word="SONGKET">□ SONGKET</li>
+<li data-word="WAU">□ WAU</li>
+<li data-word="ZAPIN">□ ZAPIN</li>
+<li data-word="KOMPANG">□ KOMPANG</li>
+<li data-word="CONGKAK">□ CONGKAK</li>
+<li data-word="KETUPAT">□ KETUPAT</li>
+<li data-word="WAYANG">□ WAYANG</li>
+</ul>
+
+<p style="color:#e5c18b;font:12px Arial;margin-top:15px">
+Found: <strong id="foundCount">0/8</strong>
+</p>
+</div>
+
+</div>
+
+<p id="wordMessage" class="heritage-note">
+Select letters in a straight line to find a word.
+</p>
+
+<button class="game-btn" onclick="startWordSearch()">
+↻ New Puzzle
+</button>
+
+<div class="heritage-note">
+✦ Celebrating Malaysian Heritage ✦<br>
+Inspired by traditional batik, songket and Malay culture.
+</div>
+
+</section>
+
+<div style="text-align:center;margin-top:35px">
+<a href="index.html" class="main-button">← Back to Home</a>
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 ariana. | Made with love ♡</p>
+</footer>
+
+<script>
+
+/* GAME NAVIGATION */
+
+function showGame(id,button) {
+    document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.game-selection button').forEach(b => b.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    button.classList.add('active');
+}
+
+/* SWEET MATCH GAME */
+
+const candyIcons = ['🍓','🍒','🍇','🍋','🍬','🧁'];
+const candySize = 8;
+
+let candies = [];
+let candySelected = null;
+let candyScore = 0;
+let candyMoves = 25;
+let candyLocked = false;
+let candyEnded = false;
+
+function randomCandy() {
+    return Math.floor(Math.random()*candyIcons.length);
+}
+
+function createCandyBoard() {
+    candies = Array.from({length:64},randomCandy);
+
+    for(let r=0;r<8;r++) {
+        for(let c=0;c<8;c++) {
+            while(
+                (c>=2 && candies[r*8+c]===candies[r*8+c-1] && candies[r*8+c]===candies[r*8+c-2]) ||
+                (r>=2 && candies[r*8+c]===candies[(r-1)*8+c] && candies[r*8+c]===candies[(r-2)*8+c])
+            ) {
+                candies[r*8+c]=randomCandy();
+            }
+        }
+    }
+}
+
+function drawCandies() {
+    const board=document.getElementById('candyBoard');
+    board.innerHTML='';
+
+    candies.forEach((value,index)=>{
+        const button=document.createElement('button');
+        button.className='candy';
+        if(candySelected===index) button.classList.add('selected');
+        button.textContent=candyIcons[value];
+        button.onclick=()=>selectCandy(index);
+        board.appendChild(button);
+    });
+
+    document.getElementById('cScore').textContent=candyScore;
+    document.getElementById('cMoves').textContent=candyMoves;
+}
+
+function findMatches() {
+    let found=new Set();
+
+    for(let r=0;r<8;r++) {
+        for(let c=0;c<6;c++) {
+            let i=r*8+c;
+            if(candies[i]===candies[i+1] && candies[i]===candies[i+2]) {
+                let x=c;
+                while(x<8 && candies[r*8+x]===candies[i]) {
+                    found.add(r*8+x);
+                    x++;
+                }
+            }
+        }
+    }
+
+    for(let c=0;c<8;c++) {
+        for(let r=0;r<6;r++) {
+            let i=r*8+c;
+            if(candies[i]===candies[i+8] && candies[i]===candies[i+16]) {
+                let x=r;
+                while(x<8 && candies[x*8+c]===candies[i]) {
+                    found.add(x*8+c);
+                    x++;
+                }
+            }
+        }
+    }
+
+    return found;
+}
+
+function areNeighbours(a,b) {
+    return Math.abs(Math.floor(a/8)-Math.floor(b/8)) +
+    Math.abs(a%8-b%8) === 1;
+}
+
+function selectCandy(index) {
+    if(candyLocked || candyEnded) return;
+
+    if(candySelected===null) {
+        candySelected=index;
+        drawCandies();
+        return;
+    }
+
+    if(candySelected===index) {
+        candySelected=null;
+        drawCandies();
+        return;
+    }
+
+    if(!areNeighbours(candySelected,index)) {
+        candySelected=index;
+        drawCandies();
+        return;
+    }
+
+    let a=candySelected;
+    candySelected=null;
+
+    [candies[a],candies[index]]=[candies[index],candies[a]];
+
+    if(findMatches().size===0) {
+        [candies[a],candies[index]]=[candies[index],candies[a]];
+        document.getElementById('candyMessage').textContent='No match! Try another swap.';
+        drawCandies();
+        return;
+    }
+
+    candyMoves--;
+    candyLocked=true;
+    drawCandies();
+    clearCandyMatches();
+}
+
+function clearCandyMatches() {
+    let matches=findMatches();
+
+    if(matches.size===0) {
+        candyLocked=false;
+        drawCandies();
+        checkCandyEnd();
+        return;
+    }
+
+    candyScore+=matches.size*10;
+
+    matches.forEach(i=>candies[i]=-1);
+
+    drawCandies();
+
+    setTimeout(()=>{
+        for(let c=0;c<8;c++) {
+            let values=[];
+
+            for(let r=7;r>=0;r--) {
+                if(candies[r*8+c]!==-1) values.push(candies[r*8+c]);
+            }
+
+            for(let r=7;r>=0;r--) {
+                candies[r*8+c]=values[7-r] ?? randomCandy();
+            }
+        }
+
+        drawCandies();
+        clearCandyMatches();
+    },200);
+}
+
+function checkCandyEnd() {
+    if(candyScore>=500) {
+        document.getElementById('candyMessage').textContent='🎉 Sweet victory! You won!';
+        candyEnded=true;
+    } else if(candyMoves<=0) {
+        document.getElementById('candyMessage').textContent='Game over! Try again!';
+        candyEnded=true;
+    } else {
+        document.getElementById('candyMessage').textContent='Great match! Keep going ♡';
+    }
+}
+
+function startCandy() {
+    candyScore=0;
+    candyMoves=25;
+    candySelected=null;
+    candyLocked=false;
+    candyEnded=false;
+
+    document.getElementById('candyMessage').textContent='Choose two neighbouring candies to swap!';
+
+    createCandyBoard();
+    drawCandies();
+}
+
+/* MALAYSIAN WORD SEARCH */
+
+const wordSize=10;
+
+const hiddenWords=[
+    'BATIK','SONGKET','WAU','ZAPIN',
+    'KOMPANG','CONGKAK','KETUPAT','WAYANG'
+];
+
+let wordGrid=[];
+let selectedLetters=[];
+let foundWords=[];
+
+function startWordSearch() {
+
+    wordGrid=Array.from({length:100},()=> '');
+    selectedLetters=[];
+    foundWords=[];
+
+    const directions=[
+        [0,1],[1,0],[1,1],[-1,1]
+    ];
+
+    hiddenWords.forEach(word=>{
+        let placed=false;
+
+        while(!placed) {
+            let dir=directions[Math.floor(Math.random()*directions.length)];
+            let row=Math.floor(Math.random()*10);
+            let col=Math.floor(Math.random()*10);
+
+            let endRow=row+(word.length-1)*dir[0];
+            let endCol=col+(word.length-1)*dir[1];
+
+            if(endRow<0 || endRow>=10 || endCol<0 || endCol>=10) continue;
+
+            let fits=true;
+
+            for(let i=0;i<word.length;i++) {
+                let pos=(row+i*dir[0])*10+(col+i*dir[1]);
+                if(wordGrid[pos]!=='' && wordGrid[pos]!==word[i]) {
+                    fits=false;
+                    break;
+                }
+            }
+
+            if(!fits) continue;
+
+            for(let i=0;i<word.length;i++) {
+                let pos=(row+i*dir[0])*10+(col+i*dir[1]);
+                wordGrid[pos]=word[i];
+            }
+
+            placed=true;
+        }
+    });
+
+    wordGrid=wordGrid.map(letter=>letter || String.fromCharCode(65+Math.floor(Math.random()*26)));
+
+    document.querySelectorAll('#wordList li').forEach(li=>{
+        li.classList.remove('found');
+        li.textContent='□ '+li.dataset.word;
+    });
+
+    document.getElementById('foundCount').textContent='0/8';
+    document.getElementById('wordMessage').textContent='Select the letters of a hidden word in a straight line.';
+
+    drawWordGrid();
+}
+
+function drawWordGrid() {
+    const board=document.getElementById('wordBoard');
+    board.innerHTML='';
+
+    wordGrid.forEach((letter,index)=>{
+        const button=document.createElement('button');
+        button.className='letter';
+        button.textContent=letter;
+
+        if(selectedLetters.includes(index)) button.classList.add('selected');
+
+        button.onclick=()=>selectLetter(index);
+
+        board.appendChild(button);
+    });
+}
+
+function selectLetter(index) {
+
+    if(selectedLetters.includes(index)) {
+        selectedLetters=[];
+        drawWordGrid();
+        return;
+    }
+
+    selectedLetters.push(index);
+
+    let current=selectedLetters.map(i=>wordGrid[i]).join('');
+
+    const reversed=current.split('').reverse().join('');
+
+    let matched=hiddenWords.find(word=>
+        word===current || word===reversed
+    );
+
+    if(matched && !foundWords.includes(matched)) {
+        foundWords.push(matched);
+
+        selectedLetters.forEach(i=>{
+            const buttons=document.querySelectorAll('.letter');
+            buttons[i].classList.add('found');
+            buttons[i].classList.remove('selected');
+        });
+
+        const item=document.querySelector('[data-word="'+matched+'"]');
+        item.classList.add('found');
+        item.textContent='✓ '+matched;
+
+        document.getElementById('foundCount').textContent=foundWords.length+'/8';
+
+        selectedLetters=[];
+        
+        if(foundWords.length===8) {
+            document.getElementById('wordMessage').textContent='🎉 Congratulations! You found all Malaysian heritage words!';
+        } else {
+            document.getElementById('wordMessage').textContent='Correct! You found '+matched+' ♡';
+        }
+
+        return;
+    }
+
+    if(current.length>=8) {
+        selectedLetters=[];
+        document.getElementById('wordMessage').textContent='Not a word. Try again!';
+    }
+
+    drawWordGrid();
+}
+
+startCandy();
+startWordSearch();
+
+</script>
+</body>
+</html>
