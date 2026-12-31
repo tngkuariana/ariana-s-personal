@@ -1,86 +1,245 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ariana. | Assignments</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <title>My Assignments | Ariana</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            font-family: Georgia, serif;
+            color: #f5e8dc;
+            background:
+                linear-gradient(rgba(35, 8, 17, 0.82), rgba(35, 8, 17, 0.88)),
+                url("plaid.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: #e5b9bd;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        nav a {
+            color: #ead6c8;
+            text-decoration: none;
+            margin: 0 13px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #d89aa6;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+            background: rgba(58, 17, 30, 0.88);
+            border: 1px solid #98636c;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #d9a9ad;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #f0d5ce;
+            font-size: 38px;
+            margin-top: 12px;
+        }
+
+        .description {
+            text-align: center;
+            color: #e2c9c0;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .assignment-card {
+            background: rgba(245, 226, 215, 0.08);
+            border: 1px solid #8d5964;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .assignment-card:hover {
+            background: rgba(245, 226, 215, 0.14);
+            transform: translateY(-4px);
+        }
+
+        .assignment-number {
+            color: #d9a9ad;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #f0d5ce;
+            margin: 10px 0;
+            font-size: 24px;
+        }
+
+        .assignment-card p {
+            color: #e2c9c0;
+            line-height: 1.6;
+        }
+
+        .view-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 11px 22px;
+            background: #8c4c5b;
+            color: #fff1e9;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .view-button:hover {
+            background: #b87585;
+        }
+
+        .divider {
+            text-align: center;
+            color: #c9949e;
+            margin: 30px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #cbaeb0;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-<div class="datetime-bar">
-    <span id="date"></span>
-    <span class="datetime-divider">|</span>
-    <span id="time"></span>
-</div>
-    <a href="index.html" class="logo">ariana.</a>
+    <header>
+        <div class="logo">ariana.</div>
+    </header>
 
     <nav>
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="interests.html">My Interests</a>
-        <a href="assignments.html" class="active">Assignments</a>
-		<a href="game.html">Mini Game</a>
+        <a href="assignments.html">Assignments</a>
         <a href="contact.html">Contact</a>
     </nav>
-</header>
 
-<main class="page-container">
+    <div class="container">
 
-    <div class="page-heading">
-        <p class="small-heading">MY ACADEMIC WORK</p>
-        <h1>My <span>Assignments</span></h1>
-        <p>A collection of my projects and coursework.</p>
+        <div class="subtitle">✦ MY ACADEMIC JOURNEY ✦</div>
+
+        <h1>My Assignments</h1>
+
+        <p class="description">
+            A collection of my projects, practical works and learning
+            experiences throughout my Diploma in Information Technology. ♡
+        </p>
+
+        <div class="divider">✧ ─────────────── ✧</div>
+
+        <!-- ASSIGNMENT 1 -->
+
+        <div class="assignment-card">
+
+            <div class="assignment-number">01 / WEBSITE PROJECT</div>
+
+            <h2>My Personal Website</h2>
+
+            <p>
+                This project showcases my personal website, including
+                information about myself, my interests, assignments and
+                contact details. It was created using HTML, CSS and JavaScript.
+            </p>
+
+            <a href="index.html" class="view-button">
+                Visit Website →
+            </a>
+
+        </div>
+
+        <!-- ASSIGNMENT 2 -->
+
+        <div class="assignment-card">
+
+            <div class="assignment-number">02 / PRACTICAL WORK 1</div>
+
+            <h2>Practical Work 1</h2>
+
+            <p>
+                This practical work demonstrates my learning and understanding
+                of programming fundamentals through practical activities.
+            </p>
+
+            <a href="https://tngkuariana.github.io/ariana-website/contact.html"
+               target="_blank"
+               class="view-button">
+                View Practical Work 1 →
+            </a>
+
+        </div>
+
+        <div class="divider">✧ ─────────────── ✧</div>
+
+        <p class="description">
+            "Learning never exhausts the mind." ♡
+        </p>
+
     </div>
 
-    <section class="assignment-grid">
-
-        <div class="assignment-card">
-            <p class="card-number">01 / PROJECT</p>
-            <h2>Personal Website</h2>
-            <p>
-                A personal website created using HTML, CSS
-                and JavaScript.
-            </p>
-            <span class="status">Web Development</span>
-        </div>
-
-        <div class="assignment-card">
-            <p class="card-number">02 / COURSEWORK</p>
-            <h2>Online Collaboration</h2>
-            <p>
-                A presentation about online collaboration,
-                its examples, functions and challenges.
-            </p>
-            <span class="status">Presentation</span>
-        </div>
-
-        <div class="assignment-card">
-            <p class="card-number">03 / COURSEWORK</p>
-            <h2>Computer Networks</h2>
-            <p>
-                Coursework covering network trends,
-                fiber optic cables and cable colour codes.
-            </p>
-            <span class="status">Networking</span>
-        </div>
-
-    </section>
-
-    <p class="assignment-note">
-        More assignments and projects will be added soon.
-    </p>
-
-</main>
-
-<footer>
-    <p>© 2026 ariana. | Made with love ♡</p>
-    <p id="datetime"></p>
-</footer>
+    <footer>
+        © 2026 ARIANA'S WEBSITE. ALL RIGHTS RESERVED.
+    </footer>
 
 </body>
 </html>
